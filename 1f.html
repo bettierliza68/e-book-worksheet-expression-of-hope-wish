@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | Hope, Wish, and Pray</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            color: #333;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .top-bar a:hover {
+            opacity: 0.8;
+        }
+
+        .breadcrumb {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85em;
+            letter-spacing: 2px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            font-style: italic;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .info-card h2 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .info-card .subtitle {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+        }
+
+        /* Score Cards */
+        .score-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid;
+        }
+
+        .score-card.pg {
+            border-color: #2a5298;
+        }
+
+        .score-card.essay {
+            border-color: #27ae60;
+        }
+
+        .score-card.total {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fff3cd, #ffe69c);
+        }
+
+        .score-card .icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+
+        .score-card .label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .score-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .score-card.total .value {
+            color: #e74c3c;
+        }
+
+        /* Identity Form */
+        .identity-form {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .identity-form h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        /* Section */
+        .section {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-icon.pg {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+        }
+
+        .section-icon.essay {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+        }
+
+        .section-header h2 {
+            color: #1e3c72;
+            font-size: 1.4em;
+        }
+
+        .section-header .meta {
+            color: #888;
+            font-size: 0.85em;
+        }
+
+        /* Question */
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .question.essay-q {
+            border-left-color: #27ae60;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .question.essay-q .question-number {
+            background: #27ae60;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: inline;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: #2a5298;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.95em;
+            color: #444;
+        }
+
+        .option.correct {
+            border-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .option.wrong {
+            border-color: #e74c3c;
+            background: #f8d7da;
+        }
+
+        .essay-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95em;
+            resize: vertical;
+            margin-top: 10px;
+        }
+
+        .essay-textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        .word-count {
+            text-align: right;
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .action-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+        }
+
+        .btn-txt {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+        /* Result Panel */
+        .result-panel {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-panel.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-panel h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .result-score {
+            text-align: center;
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #f39c12;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result-item .label {
+            font-size: 0.85em;
+            opacity: 0.85;
+            margin-bottom: 5px;
+        }
+
+        .result-item .value {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #1e3c72;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .nav-btn .label {
+            font-size: 0.8em;
+            opacity: 0.7;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .nav-btn .title {
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        .nav-btn.next {
+            text-align: right;
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer .author-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        footer .author-role {
+            opacity: 0.85;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #f39c12;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer .copyright {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .score-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="1.html">← Kembali ke Bab 1</a>
+        <div class="breadcrumb">UJI FORMATIF · HOPE · WISH · PRAY</div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-badge">UJI FORMATIF · BAB 1</div>
+        <h1>📖 Hope, Wish, and Pray</h1>
+        <p>Menguji pemahaman tentang pengertian, hakikat, dimensi, komponen, struktur kalimat, fungsi, peran, serta urgensi mempelajari ekspresi harapan, keinginan, dan doa dalam perspektif umum dan Islam.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <h2>📘 Uji Formatif · Bab 1</h2>
+            <p class="subtitle">English Worksheet Grade 9 — MTsN 6 Agam</p>
+            <div class="score-cards">
+                <div class="score-card pg">
+                    <div class="icon">📋</div>
+                    <div class="label">Bagian A: Pilihan Ganda</div>
+                    <div class="value">10 soal · 100</div>
+                </div>
+                <div class="score-card essay">
+                    <div class="icon">✍️</div>
+                    <div class="label">Bagian B: Essay</div>
+                    <div class="value">5 soal · 100</div>
+                </div>
+                <div class="score-card total">
+                    <div class="icon">🏆</div>
+                    <div class="label">Skor Akhir</div>
+                    <div class="value" id="totalScoreDisplay">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identity Form -->
+        <div class="identity-form">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label>NIS *</label>
+                    <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                </div>
+                <div class="form-group">
+                    <label>📅 Tanggal Ujian</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group">
+                    <label>Kelas *</label>
+                    <select id="kelas" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="IX-A">IX-A</option>
+                        <option value="IX-B">IX-B</option>
+                        <option value="IX-C">IX-C</option>
+                        <option value="IX-D">IX-D</option>
+                        <option value="IX-E">IX-E</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mata Pelajaran</label>
+                    <input type="text" value="Bahasa Inggris" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select id="semester">
+                        <option value="Ganjil">Semester 1 (Ganjil)</option>
+                        <option value="Genap">Semester 2 (Genap)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="warning-box">
+                ⚠️ <strong>Perhatian:</strong> Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti! Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu sebelum mengerjakan.
+            </div>
+        </div>
+
+        <!-- Section A: Pilihan Ganda -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon pg">📋</div>
+                <div>
+                    <h2>Bagian A — Pilihan Ganda</h2>
+                    <div class="meta">10 soal · skor 10 per soal · total 100</div>
+                </div>
+            </div>
+
+            <!-- Q1 -->
+            <div class="question" data-correct="B">
+                <span class="question-number">1</span>
+                <span class="question-text">Ekspresi yang digunakan untuk menyampaikan harapan akan sesuatu yang <em>masih memungkinkan terjadi</em> di masa depan adalah…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a">A. Wish</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b">B. Hope</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c">C. Pray</label></div>
+                    <div class="option"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d">D. Regret</label></div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question" data-correct="C">
+                <span class="question-number">2</span>
+                <span class="question-text">Perhatikan kalimat berikut: <em>"I wish I _____ a pilot."</em><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" id="q2a" value="A"><label for="q2a">A. am</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2b" value="B"><label for="q2b">B. will be</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2c" value="C"><label for="q2c">C. were</label></div>
+                    <div class="option"><input type="radio" name="q2" id="q2d" value="D"><label for="q2d">D. have been</label></div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question" data-correct="A">
+                <span class="question-number">3</span>
+                <span class="question-text">Struktur kalimat <em>"I wish I had studied harder last night"</em> menunjukkan bahwa pembicara…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" id="q3a" value="A"><label for="q3a">A. Menyesali sesuatu yang sudah terjadi di masa lalu</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3b" value="B"><label for="q3b">B. Berharap sesuatu terjadi di masa depan</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3c" value="C"><label for="q3c">C. Mendoakan orang lain</label></div>
+                    <div class="option"><input type="radio" name="q3" id="q3d" value="D"><label for="q3d">D. Memberikan saran kepada teman</label></div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question" data-correct="D">
+                <span class="question-number">4</span>
+                <span class="question-text">Dalam perspektif Islam, ekspresi <em>pray</em> (doa) dipandang sebagai…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" id="q4a" value="A"><label for="q4a">A. Bentuk angan-angan yang tidak realistis</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4b" value="B"><label for="q4b">B. Cara untuk mengelak dari kenyataan</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4c" value="C"><label for="q4c">C. Sekadar tradisi budaya tanpa makna</label></div>
+                    <div class="option"><input type="radio" name="q4" id="q4d" value="D"><label for="q4d">D. Inti ibadah dan komunikasi spiritual dengan Allah SWT</label></div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question" data-correct="B">
+                <span class="question-number">5</span>
+                <span class="question-text">Manakah di bawah ini yang merupakan contoh kalimat <em>hope</em> yang benar secara gramatikal?</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" id="q5a" value="A"><label for="q5a">A. I hope I were rich someday.</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5b" value="B"><label for="q5b">B. I hope you pass the exam tomorrow.</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5c" value="C"><label for="q5c">C. I hope I had a car yesterday.</label></div>
+                    <div class="option"><input type="radio" name="q5" id="q5d" value="D"><label for="q5d">D. I hope I could fly now.</label></div>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question" data-correct="C">
+                <span class="question-number">6</span>
+                <span class="question-text">Kalimat <em>"I wish it would stop raining"</em> menggunakan pola <em>wish + would</em> yang berfungsi untuk…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" id="q6a" value="A"><label for="q6a">A. Menyatakan penyesalan di masa lalu</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6b" value="B"><label for="q6b">B. Memberikan ucapan selamat</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6c" value="C"><label for="q6c">C. Mengungkapkan keinginan akan perubahan situasi</label></div>
+                    <div class="option"><input type="radio" name="q6" id="q6d" value="D"><label for="q6d">D. Mendoakan orang lain agar sukses</label></div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question" data-correct="A">
+                <span class="question-number">7</span>
+                <span class="question-text">Perbedaan mendasar antara <em>hope</em> dan <em>wish</em> terletak pada…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" id="q7a" value="A"><label for="q7a">A. Tingkat realitas dan kemungkinan terjadinya</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7b" value="B"><label for="q7b">B. Jumlah kata dalam kalimat</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7c" value="C"><label for="q7c">C. Jenis kelamin pembicara</label></div>
+                    <div class="option"><input type="radio" name="q7" id="q7d" value="D"><label for="q7d">D. Waktu pengucapan saja</label></div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question" data-correct="B">
+                <span class="question-number">8</span>
+                <span class="question-text">Ayat Al-Qur'an yang menegaskan bahwa Allah akan memperkenankan doa hamba-Nya terdapat dalam…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" id="q8a" value="A"><label for="q8a">A. QS. Al-Baqarah: 187</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8b" value="B"><label for="q8b">B. QS. Ghafir [40]: 60</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8c" value="C"><label for="q8c">C. QS. Al-Ikhlas: 1</label></div>
+                    <div class="option"><input type="radio" name="q8" id="q8d" value="D"><label for="q8d">D. QS. An-Nas: 3</label></div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question" data-correct="D">
+                <span class="question-number">9</span>
+                <span class="question-text">Kalimat <em>"I wish you a happy birthday"</em> termasuk dalam penggunaan <em>wish</em> untuk…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" id="q9a" value="A"><label for="q9a">A. Menyatakan penyesalan</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9b" value="B"><label for="q9b">B. Mengungkapkan angan-angan tidak mungkin</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9c" value="C"><label for="q9c">C. Meminta pertolongan Tuhan</label></div>
+                    <div class="option"><input type="radio" name="q9" id="q9d" value="D"><label for="q9d">D. Memberikan ucapan harapan baik (greeting)</label></div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question" data-correct="C">
+                <span class="question-number">10</span>
+                <span class="question-text">Dimensi yang berkaitan dengan konteks penggunaan hope, wish, dan pray dalam masyarakat dan pergaulan sehari-hari disebut dimensi…</span>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" id="q10a" value="A"><label for="q10a">A. Gramatikal</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10b" value="B"><label for="q10b">B. Spiritual</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10c" value="C"><label for="q10c">C. Sosial</label></div>
+                    <div class="option"><input type="radio" name="q10" id="q10d" value="D"><label for="q10d">D. Kinetik</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section B: Essay -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon essay">✍️</div>
+                <div>
+                    <h2>Bagian B — Essay</h2>
+                    <div class="meta">5 soal · skor 20 per soal · total 100</div>
+                </div>
+            </div>
+
+            <!-- E1 -->
+            <div class="question essay-q">
+                <span class="question-number">1</span>
+                <span class="question-text">Jelaskan perbedaan mendasar antara <em>hope</em>, <em>wish</em>, dan <em>pray</em> dari segi makna, tingkat realitas, dan struktur kalimatnya! Berikan masing-masing satu contoh kalimat!</span>
+                <textarea class="essay-textarea" data-question="e1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span class="count">0</span> kata</div>
+            </div>
+
+            <!-- E2 -->
+            <div class="question essay-q">
+                <span class="question-number">2</span>
+                <span class="question-text">Buatlah masing-masing dua contoh kalimat <em>wish</em> untuk: (a) situasi tidak realistis saat ini, dan (b) penyesalan di masa lalu! Jelaskan mengapa Anda menggunakan tenses tertentu pada masing-masing kalimat!</span>
+                <textarea class="essay-textarea" data-question="e2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span class="count">0</span> kata</div>
+            </div>
+
+            <!-- E3 -->
+            <div class="question essay-q">
+                <span class="question-number">3</span>
+                <span class="question-text">Bagaimana perspektif Islam memandang ekspresi <em>pray</em> (doa)? Hubungkan penjelasan Anda dengan konsep ibadah dan komunikasi dengan Allah SWT, serta sertakan minimal satu dalil (Al-Qur'an atau Hadis)!</span>
+                <textarea class="essay-textarea" data-question="e3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span class="count">0</span> kata</div>
+            </div>
+
+            <!-- E4 -->
+            <div class="question essay-q">
+                <span class="question-number">4</span>
+                <span class="question-text">Analisislah perbedaan mendasar antara perspektif umum (linguistik/komunikatif) dan perspektif Islam dalam memandang ekspresi hope, wish, dan pray! Jelaskan minimal 4 aspek perbedaan!</span>
+                <textarea class="essay-textarea" data-question="e4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span class="count">0</span> kata</div>
+            </div>
+
+            <!-- E5 -->
+            <div class="question essay-q">
+                <span class="question-number">5</span>
+                <span class="question-text">Jelaskan mengapa di era globalisasi dan komunikasi internasional, pemahaman tentang hope, wish, dan pray menjadi sangat penting bagi siswa MTs! Hubungkan dengan minimal 3 konteks penggunaan (akademik, sosial, profesional, atau dakwah)!</span>
+                <textarea class="essay-textarea" data-question="e5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count"><span class="count">0</span> kata</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn btn-submit" onclick="submitQuiz()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button class="action-btn btn-pdf" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+            <button class="action-btn btn-txt" onclick="downloadTXT()">📄 UNDUH SKOR (TXT)</button>
+            <button class="action-btn btn-reset" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="result-panel" id="resultPanel">
+            <h2>🏆 Hasil Uji Formatif</h2>
+            <div class="result-score" id="finalScore">—</div>
+            <div style="text-align:center; opacity:0.85;">dari 100 poin</div>
+            <div class="result-details">
+                <div class="result-item">
+                    <div class="label">📋 Skor PG</div>
+                    <div class="value" id="pgScore">0/100</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">✍️ Skor Essay</div>
+                    <div class="value" id="essayScore">0/100</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">👤 Nama</div>
+                    <div class="value" id="resultNama">—</div>
+                </div>
+                <div class="result-item">
+                    <div class="label">🆔 NIS</div>
+                    <div class="value" id="resultNis">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-footer">
+            <a href="1.html" class="nav-btn">
+                <span class="label">← Kembali</span>
+                <span class="title">Bab 1: Hope, Wish, and Pray</span>
+            </a>
+            <a href="2.html" class="nav-btn next">
+                <span class="label">Selanjutnya →</span>
+                <span class="title">Bab 2: Expressing Suggestion</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="author-name">Dra. BETTI ERLIZA</div>
+        <div class="author-role">Guru Bahasa Inggris · MTsN 6 Agam</div>
+        <div>© 2026 · English Worksheet Grade 9</div>
+        <div class="footer-links">
+            <a href="mailto:bettierliza68@gmail.com">📧 bettierliza68@gmail.com</a>
+            <a href="index.html">🎬 Video Sinopsis Buku</a>
+            <a href="index.html">📘 Kembali ke Daftar Isi</a>
+        </div>
+        <div class="copyright">
+            Hak Cipta Dilindungi Undang-Undang
+        </div>
+    </footer>
+
+    <script>
+        // Word counter for essay
+        document.querySelectorAll('.essay-textarea').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                this.parentElement.querySelector('.count').textContent = words;
+            });
+        });
+
+        // Submit quiz
+        function submitQuiz() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+
+            if (!nama || !nis) {
+                alert('⚠️ Harap isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Calculate PG score
+            let pgScore = 0;
+            const questions = document.querySelectorAll('.question[data-correct]');
+            questions.forEach((q, index) => {
+                const correct = q.getAttribute('data-correct');
+                const selected = q.querySelector('input[type="radio"]:checked');
+                const options = q.querySelectorAll('.option');
+                
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'wrong');
+                });
+
+                if (selected) {
+                    if (selected.value === correct) {
+                        pgScore += 10;
+                        selected.parentElement.classList.add('correct');
+                    } else {
+                        selected.parentElement.classList.add('wrong');
+                        // Show correct answer
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correct) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                    }
+                } else {
+                    // Show correct answer if not answered
+                    options.forEach(opt => {
+                        if (opt.querySelector('input').value === correct) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+            });
+
+            // Essay score (auto 60 for completion - teacher can adjust)
+            let essayScore = 0;
+            let answeredEssays = 0;
+            document.querySelectorAll('.essay-textarea').forEach(ta => {
+                const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                if (words > 10) {
+                    answeredEssays++;
+                    essayScore += 20; // Full score per answered essay
+                } else if (words > 0) {
+                    answeredEssays++;
+                    essayScore += 10; // Partial score
+                }
+            });
+
+            const totalScore = Math.round((pgScore * 0.5) + (essayScore * 0.5));
+
+            // Display results
+            document.getElementById('pgScore').textContent = pgScore + '/100';
+            document.getElementById('essayScore').textContent = essayScore + '/100';
+            document.getElementById('finalScore').textContent = totalScore;
+            document.getElementById('totalScoreDisplay').textContent = totalScore;
+            document.getElementById('resultNama').textContent = nama;
+            document.getElementById('resultNis').textContent = nis;
+            document.getElementById('resultPanel').classList.add('show');
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Download PDF (simulated)
+        function downloadPDF() {
+            const nama = document.getElementById('nama').value.trim() || 'Siswa';
+            alert('📥 PDF akan diunduh.\n\nNama: ' + nama + '\n\n(Catatan: Fitur PDF memerlukan library jsPDF. Hubungi penulis untuk versi lengkap.)');
+        }
+
+        // Download TXT
+        function downloadTXT() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const score = document.getElementById('totalScoreDisplay').textContent;
+
+            if (!nama || !nis) {
+                alert('⚠️ Harap isi Nama dan NIS terlebih dahulu!');
+                return;
+            }
+
+            let content = '=== UJI FORMATIF BAHASA INGGRIS ===\n';
+            content += 'Bab 1: Hope, Wish, and Pray\n';
+            content += 'English Worksheet Grade 9\n';
+            content += 'MTsN 6 Agam\n\n';
+            content += 'Nama   : ' + nama + '\n';
+            content += 'NIS    : ' + nis + '\n';
+            content += 'Kelas  : ' + kelas + '\n';
+            content += 'Tanggal: ' + tanggal + '\n\n';
+            content += 'Skor Akhir: ' + score + '/100\n\n';
+
+            content += '--- JAWABAN ESSAY ---\n\n';
+            document.querySelectorAll('.essay-textarea').forEach((ta, i) => {
+                content += 'Soal ' + (i+1) + ':\n' + ta.value + '\n\n';
+            });
+
+            content += '\n--- Dikirim: ' + new Date().toLocaleString('id-ID') + ' ---\n';
+            content += '© 2026 Dra. Betti Erliza - MTsN 6 Agam\n';
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Uji-Formatif-Bab1-' + nama.replace(/\s+/g, '-') + '.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            if (!confirm('🔄 Yakin ingin mengulang uji formatif? Semua jawaban akan dihapus.')) return;
+            
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'wrong'));
+            document.querySelectorAll('.essay-textarea').forEach(ta => {
+                ta.value = '';
+                ta.parentElement.querySelector('.count').textContent = '0';
+            });
+            document.getElementById('resultPanel').classList.remove('show');
+            document.getElementById('totalScoreDisplay').textContent = '0';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

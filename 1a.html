@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Hope & Wish | English Worksheet Grade 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            color: #333;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+
+        .breadcrumb {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85em;
+            letter-spacing: 2px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            font-style: italic;
+        }
+
+        .author-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 15px;
+        }
+
+        .author-box strong { display: block; font-size: 1.1em; margin-bottom: 3px; }
+        .author-box span { opacity: 0.85; font-size: 0.9em; }
+
+        /* Container */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section */
+        .section {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            color: #444;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .section-intro {
+            color: #555;
+            font-size: 1.05em;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #2a5298;
+            border-radius: 5px;
+        }
+
+        /* Definition Box */
+        .def-box {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-left: 5px solid #2a5298;
+        }
+
+        .def-box .label {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .def-box h4 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .def-box p { color: #555; margin: 0; font-size: 0.98em; }
+
+        /* Pattern Box */
+        .pattern-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .pattern-box .label {
+            display: inline-block;
+            background: #ffc107;
+            color: #333;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .pattern-box p { margin: 5px 0; color: #555; }
+        .pattern-box .example { font-style: italic; color: #1e3c72; margin-left: 20px; }
+
+        /* Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+
+        .comparison-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.92em;
+            color: #444;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover { background: #f8f9fa; }
+
+        /* Dialog Box */
+        .dialog-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #1976d2;
+        }
+
+        .dialog-box h4 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dialog-line {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 8px 0;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .dialog-line .speaker {
+            font-weight: bold;
+            color: #1565c0;
+            min-width: 70px;
+        }
+
+        .dialog-line .text {
+            color: #333;
+            flex: 1;
+        }
+
+        .dialog-line .text em {
+            color: #c62828;
+            font-weight: 600;
+        }
+
+        /* Text Box */
+        .text-box {
+            background: linear-gradient(135deg, #f1f8e9, #dcedc8);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #558b2f;
+        }
+
+        .text-box h4 {
+            color: #33691e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .text-box .subtitle {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .text-box p {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: justify;
+            font-size: 0.98em;
+        }
+
+        .text-box .highlight {
+            color: #c62828;
+            font-weight: 600;
+            background: rgba(255, 235, 59, 0.3);
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+
+        .text-translation {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #9e9e9e;
+            font-style: italic;
+            color: #555;
+            font-size: 0.92em;
+        }
+
+        /* Quran Quote */
+        .quran-quote {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.3);
+        }
+
+        .quran-quote .arabic {
+            font-size: 1.8em;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            direction: rtl;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .quran-quote .translation {
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+
+        .quran-quote .source {
+            font-size: 0.85em;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: linear-gradient(135deg, #fff3cd, #ffe69c);
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .quiz-section h2 {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .quiz-info {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .quiz-question .q-number {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .quiz-question .q-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-option:hover {
+            border-color: #2a5298;
+            background: #f0f4ff;
+        }
+
+        .quiz-option input[type="radio"] { cursor: pointer; }
+        .quiz-option label { cursor: pointer; flex: 1; font-size: 0.95em; }
+        .quiz-option.correct { border-color: #27ae60; background: #d4edda; }
+        .quiz-option.wrong { border-color: #e74c3c; background: #f8d7da; }
+
+        /* Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .action-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-submit { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .btn-reset { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+
+        /* Result Panel */
+        .result-panel {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            display: none;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-panel.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-score {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #f39c12;
+        }
+
+        .result-message {
+            font-size: 1.1em;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+
+        /* Identity Form */
+        .identity-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .identity-form h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        /* Navigation */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #1e3c72;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .nav-btn:hover { transform: translateY(-3px); }
+        .nav-btn .label { font-size: 0.8em; opacity: 0.7; display: block; margin-bottom: 5px; }
+        .nav-btn .title { font-weight: bold; font-size: 1em; }
+        .nav-btn.next { text-align: right; background: linear-gradient(135deg, #2a5298, #1e3c72); color: white; }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer .author-name { font-size: 1.2em; font-weight: bold; margin-bottom: 5px; }
+        footer .author-role { opacity: 0.85; font-size: 0.95em; margin-bottom: 10px; }
+        footer a { color: #f39c12; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        footer .copyright {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .section { padding: 25px 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .action-buttons { grid-template-columns: 1fr; }
+            .comparison-table { font-size: 0.85em; }
+            .comparison-table th, .comparison-table td { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="1.html">← Kembali ke Bab 1</a>
+        <div class="breadcrumb">MATERI LENGKAP · HOPE & WISH</div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-badge">MATERI TAMBAHAN · BAB 1</div>
+        <h1>💭 Hope & Wish</h1>
+        <p>Ungkapan Harapan dan Keinginan dalam Bahasa Inggris — Lengkap dengan Dialog, Teks, dan Uji Kompetensi</p>
+        <div class="author-box">
+            <strong>Dra. Betti Erliza</strong>
+            <span>Guru Bahasa Inggris · MTsN 6 Agam</span>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Section A: Pengertian -->
+        <div class="section">
+            <div class="section-label">A</div>
+            <h2>Pengertian Hope dan Wish</h2>
+            <div class="section-intro">
+                <em>Hope</em> dan <em>wish</em> adalah dua ungkapan dalam bahasa Inggris yang digunakan untuk 
+                menyampaikan harapan dan keinginan. Meskipun keduanya bermakna serupa, terdapat perbedaan 
+                mendasar dalam penggunaan dan tingkat realitasnya.
+            </div>
+
+            <div class="def-box">
+                <span class="label">📌 HOPE</span>
+                <h4>Harapan yang Realistis</h4>
+                <p>
+                    <strong>Hope</strong> digunakan untuk menyampaikan harapan akan sesuatu yang 
+                    <strong>masih memungkinkan terjadi</strong> di masa depan. Hope mencerminkan 
+                    sikap optimis dan realistis.
+                </p>
+            </div>
+
+            <div class="def-box">
+                <span class="label">📌 WISH</span>
+                <h4>Keinginan yang Kurang Realistis</h4>
+                <p>
+                    <strong>Wish</strong> digunakan untuk menyampaikan keinginan atau harapan akan 
+                    sesuatu yang <strong>kurang realistis, sulit terjadi, atau bertentangan dengan 
+                    kenyataan saat ini</strong>. Wish juga digunakan untuk ucapan selamat (greeting).
+                </p>
+            </div>
+
+            <div class="quran-quote">
+                <div class="arabic">وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ</div>
+                <div class="translation">"Dan bahwasanya seorang manusia tiada memperoleh selain apa yang telah diusahakannya."</div>
+                <div class="source">— QS. An-Najm [53]: 39</div>
+            </div>
+        </div>
+
+        <!-- Section B: Perbedaan -->
+        <div class="section">
+            <div class="section-label">B</div>
+            <h2>Perbedaan Hope dan Wish</h2>
+            <div class="section-intro">
+                Berikut adalah perbandingan mendasar antara <em>hope</em> dan <em>wish</em> 
+                dari berbagai aspek untuk memudahkan pemahaman.
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Hope</th>
+                        <th>Wish</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Arti</strong></td>
+                        <td>Mengharapkan (optimis)</td>
+                        <td>Menginginkan / berandai-andai</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tingkat Realitas</strong></td>
+                        <td>Mungkin terjadi</td>
+                        <td>Sulit / tidak mungkin terjadi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tenses</strong></td>
+                        <td>Present / Future</td>
+                        <td>Past / Past Perfect</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nuansa</strong></td>
+                        <td>Optimis, realistis</td>
+                        <td>Imajinatif, angan-angan, tulus</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contoh</strong></td>
+                        <td><em>"I hope you pass the exam."</em></td>
+                        <td><em>"I wish I were rich."</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fungsi Tambahan</strong></td>
+                        <td>—</td>
+                        <td>Ucapan selamat (greeting)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section C: Struktur Kalimat -->
+        <div class="section">
+            <div class="section-label">C</div>
+            <h2>Struktur Kalimat Hope dan Wish</h2>
+            <div class="section-intro">
+                Setiap ungkapan memiliki pola gramatikal yang khas. Memahami struktur ini 
+                adalah kunci untuk menggunakannya dengan tepat.
+            </div>
+
+            <div class="pattern-box">
+                <span class="label">📌 POLA HOPE</span>
+                <p><strong>1. Subject + hope + (that) + Simple Present/Past/Future</strong></p>
+                <p class="example">• <em>"I hope you pass the exam."</em> (Saya harap kamu lulus ujian.)</p>
+                <p class="example">• <em>"She hopes that it will rain tomorrow."</em> (Dia berharap besok hujan.)</p>
+                <p><strong>2. Hope + to + Verb 1</strong></p>
+                <p class="example">• <em>"I hope to see you soon."</em> (Saya berharap dapat bertemu Anda segera.)</p>
+                <p class="example">• <em>"We hope to visit Jakarta next month."</em></p>
+            </div>
+
+            <div class="pattern-box">
+                <span class="label">📌 POLA WISH</span>
+                <p><strong>1. Wish + (that) + Simple Past</strong> (harapan tidak realistis saat ini)</p>
+                <p class="example">• <em>"I wish I had a car."</em> (Saya berharap punya mobil — nyatanya tidak punya.)</p>
+                <p class="example">• <em>"I wish I were tall."</em> (Catatan: gunakan <em>were</em> untuk semua subjek)</p>
+                <p><strong>2. Wish + (that) + Past Perfect</strong> (penyesalan masa lalu)</p>
+                <p class="example">• <em>"I wish I had studied harder last night."</em> (Saya berharap tadi malam belajar lebih giat.)</p>
+                <p><strong>3. Wish + would + Verb 1</strong> (keinginan akan perubahan situasi)</p>
+                <p class="example">• <em>"I wish it would stop raining."</em> (Saya berharap hujannya berhenti.)</p>
+                <p><strong>4. Wish + Noun</strong> (ucapan selamat)</p>
+                <p class="example">• <em>"I wish you a happy birthday."</em> (Selamat ulang tahun.)</p>
+                <p class="example">• <em>"We wish you a Merry Christmas."</em></p>
+            </div>
+        </div>
+
+        <!-- Section D: Contoh Dialog -->
+        <div class="section">
+            <div class="section-label">D</div>
+            <h2>Contoh Dialog dalam Bahasa Inggris</h2>
+            <div class="section-intro">
+                Berikut adalah tiga contoh dialog yang menunjukkan penggunaan <em>hope</em> dan 
+                <em>wish</em> dalam percakapan sehari-hari.
+            </div>
+
+            <!-- Dialog 1 -->
+            <div class="dialog-box">
+                <h4>💬 Dialog 1: Before the Exam</h4>
+                <div class="dialog-line">
+                    <span class="speaker">Ahmad:</span>
+                    <span class="text">Hi, Fatimah! You look worried. What's wrong?</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Fatimah:</span>
+                    <span class="text">I have an English exam tomorrow. I'm a little nervous.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Ahmad:</span>
+                    <span class="text">Don't worry! <em>I hope you pass the exam with a great score.</em> You've studied hard.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Fatimah:</span>
+                    <span class="text">Thank you, Ahmad. <em>I hope so too.</em> But sometimes I <em>wish I had studied more</em> last week.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Ahmad:</span>
+                    <span class="text">It's not too late. <em>I wish you the best of luck</em> for tomorrow!</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Fatimah:</span>
+                    <span class="text">Thanks! <em>I hope everything goes well.</em></span>
+                </div>
+            </div>
+
+            <!-- Dialog 2 -->
+            <div class="dialog-box">
+                <h4>💬 Dialog 2: A Sick Friend</h4>
+                <div class="dialog-line">
+                    <span class="speaker">Zahra:</span>
+                    <span class="text">Hello, Yusuf. I heard you were sick yesterday. How are you feeling now?</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Yusuf:</span>
+                    <span class="text">I'm feeling a bit better, but I still have a headache.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Zahra:</span>
+                    <span class="text"><em>I hope you get well soon.</em> You should take a rest and drink more water.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Yusuf:</span>
+                    <span class="text">Thank you, Zahra. <em>I wish I could join the school trip</em> tomorrow, but I can't.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Zahra:</span>
+                    <span class="text"><em>I wish you were healthy enough to come.</em> But your health is more important.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Yusuf:</span>
+                    <span class="text">You're right. <em>I hope I can join the next trip.</em></span>
+                </div>
+            </div>
+
+            <!-- Dialog 3 -->
+            <div class="dialog-box">
+                <h4>💬 Dialog 3: Birthday Celebration</h4>
+                <div class="dialog-line">
+                    <span class="speaker">Aisyah:</span>
+                    <span class="text">Happy birthday, Khadijah! <em>I wish you a wonderful day!</em></span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Khadijah:</span>
+                    <span class="text">Thank you so much, Aisyah! That's so sweet of you.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Aisyah:</span>
+                    <span class="text"><em>I wish you success in all your dreams.</em> Do you have any special wish today?</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Khadijah:</span>
+                    <span class="text">Yes! <em>I wish I could travel to Mecca</em> with my family someday.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Aisyah:</span>
+                    <span class="text"><em>I hope that dream comes true.</em> Allah will make it happen if you keep praying.</span>
+                </div>
+                <div class="dialog-line">
+                    <span class="speaker">Khadijah:</span>
+                    <span class="text">Aamiin. <em>I hope so too.</em> Thank you for your kind wishes!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section E: Contoh Text -->
+        <div class="section">
+            <div class="section-label">E</div>
+            <h2>Contoh Text dalam Bahasa Inggris</h2>
+            <div class="section-intro">
+                Berikut adalah dua contoh teks yang menggunakan ungkapan <em>hope</em> dan 
+                <em>wish</em> dalam konteks yang berbeda.
+            </div>
+
+            <!-- Text 1 -->
+            <div class="text-box">
+                <h4>📝 Text 1: A Letter to a Friend</h4>
+                <p class="subtitle">Personal Letter — Expressing Hope and Wish</p>
+                <p>Dear Aisyah,</p>
+                <p>How are you? <span class="highlight">I hope you are doing well</span> and your family is healthy. It has been a long time since we last met, and <span class="highlight">I wish we could meet again soon</span>.</p>
+                <p>I am writing to tell you that <span class="highlight">I hope to visit your city</span> next month. <span class="highlight">I wish we could spend some time together</span> like the old days. Do you remember when we used to study together in the library? Those were the best moments of my life.</p>
+                <p><span class="highlight">I wish you success</span> in your studies. <span class="highlight">I hope you pass all your exams</span> with excellent grades. Please keep in touch, and <span class="highlight">I wish you a wonderful life</span> full of happiness and blessings.</p>
+                <p>Looking forward to hearing from you.</p>
+                <p>With love,<br>
+                Fatimah</p>
+                <div class="text-translation">
+                    <strong>Terjemahan:</strong> Hai Aisyah, apa kabar? Saya harap kamu baik-baik saja dan keluargamu sehat. Sudah lama kita tidak bertemu, dan saya berharap kita bisa bertemu lagi segera. Saya menulis untuk memberitahu bahwa saya berharap bisa mengunjungi kotamu bulan depan. Saya berharap kita bisa menghabiskan waktu bersama seperti dulu...
+                </div>
+            </div>
+
+            <!-- Text 2 -->
+            <div class="text-box">
+                <h4>📝 Text 2: A Short Story — "The Dreamer"</h4>
+                <p class="subtitle">Narrative Text — Using Hope and Wish</p>
+                <p>Once upon a time, there was a young boy named Hasan. He lived in a small village in West Sumatra. Hasan was a smart student, but his family was poor. Every day, he walked three kilometers to school.</p>
+                <p>Hasan <span class="highlight">hoped to become a doctor</span> someday. <span class="highlight">He wished he had more books</span> to read, but his family could not afford them. Despite his difficulties, Hasan never gave up. <span class="highlight">He hoped that one day his dream would come true.</span></p>
+                <p>His teacher, Mr. Ridwan, often said to him, <em>"<span class="highlight">I wish you the best, Hasan.</span> Keep studying hard, and <span class="highlight">I hope you achieve your dreams.</span>"</em></p>
+                <p>Years passed, and Hasan's hard work paid off. He received a scholarship to study medicine at a university in Jakarta. On his graduation day, he said, <em>"<span class="highlight">I wish I could thank everyone</span> who helped me. <span class="highlight">I hope all children in my village</span> can have the same opportunity as I did."</em></p>
+                <p>Hasan's story shows us that <span class="highlight">hope gives us strength</span>, and even when we <span class="highlight">wish for things that seem impossible</span>, we should never stop trying.</p>
+                <div class="text-translation">
+                    <strong>Terjemahan:</strong> Pada suatu waktu, ada seorang anak laki-laki bernama Hasan. Ia tinggal di sebuah desa kecil di Sumatera Barat. Hasan adalah siswa yang cerdas, tetapi keluarganya miskin... Hasan berharap menjadi dokter suatu hari nanti. Ia berharap punya lebih banyak buku untuk dibaca...
+                </div>
+            </div>
+        </div>
+
+        <!-- Section F: Uji Kompetensi -->
+        <div class="quiz-section">
+            <h2>📝 Uji Kompetensi</h2>
+            <p class="quiz-info">
+                <strong>20 Soal Pilihan Ganda</strong> · Skor 5 per soal · Total 100<br>
+                Pilihlah jawaban yang paling tepat!
+            </p>
+
+            <!-- Identity -->
+            <div class="identity-form">
+                <h3>📋 Identitas Siswa</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label>NIS *</label>
+                        <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kelas *</label>
+                        <select id="kelas" required>
+                            <option value="">Pilih Kelas</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option>
+                            <option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📅 Tanggal</label>
+                        <input type="date" id="tanggal">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions -->
+            <div id="quizContainer">
+
+                <!-- Q1 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">1</span>
+                    <span class="q-text">Ungkapan <em>"I hope you pass the exam"</em> menunjukkan bahwa pembicara…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q1" id="q1a" value="A"><label for="q1a">A. Menyesali sesuatu yang sudah terjadi</label></div>
+                        <div class="quiz-option"><input type="radio" name="q1" id="q1b" value="B"><label for="q1b">B. Mengharapkan sesuatu yang mungkin terjadi</label></div>
+                        <div class="quiz-option"><input type="radio" name="q1" id="q1c" value="C"><label for="q1c">C. Menginginkan sesuatu yang tidak mungkin</label></div>
+                        <div class="quiz-option"><input type="radio" name="q1" id="q1d" value="D"><label for="q1d">D. Memberikan ucapan selamat</label></div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question" data-correct="C">
+                    <span class="q-number">2</span>
+                    <span class="q-text">Perhatikan kalimat: <em>"I wish I _____ a pilot."</em><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q2" id="q2a" value="A"><label for="q2a">A. am</label></div>
+                        <div class="quiz-option"><input type="radio" name="q2" id="q2b" value="B"><label for="q2b">B. will be</label></div>
+                        <div class="quiz-option"><input type="radio" name="q2" id="q2c" value="C"><label for="q2c">C. were</label></div>
+                        <div class="quiz-option"><input type="radio" name="q2" id="q2d" value="D"><label for="q2d">D. have been</label></div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="quiz-question" data-correct="A">
+                    <span class="q-number">3</span>
+                    <span class="q-text">Kalimat <em>"I wish I had studied harder last night"</em> menunjukkan bahwa pembicara…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q3" id="q3a" value="A"><label for="q3a">A. Menyesali sesuatu yang sudah terjadi di masa lalu</label></div>
+                        <div class="quiz-option"><input type="radio" name="q3" id="q3b" value="B"><label for="q3b">B. Berharap sesuatu terjadi di masa depan</label></div>
+                        <div class="quiz-option"><input type="radio" name="q3" id="q3c" value="C"><label for="q3c">C. Mendoakan orang lain</label></div>
+                        <div class="quiz-option"><input type="radio" name="q3" id="q3d" value="D"><label for="q3d">D. Memberikan saran kepada teman</label></div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="quiz-question" data-correct="D">
+                    <span class="q-number">4</span>
+                    <span class="q-text">Manakah yang merupakan contoh kalimat <em>hope</em> yang benar?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q4" id="q4a" value="A"><label for="q4a">A. I hope I were rich someday.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q4" id="q4b" value="B"><label for="q4b">B. I hope I had a car yesterday.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q4" id="q4c" value="C"><label for="q4c">C. I hope I could fly now.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q4" id="q4d" value="D"><label for="q4d">D. I hope you pass the exam tomorrow.</label></div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">5</span>
+                    <span class="q-text">Kalimat <em>"I wish it would stop raining"</em> menggunakan pola <em>wish + would</em> yang berfungsi untuk…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q5" id="q5a" value="A"><label for="q5a">A. Menyatakan penyesalan di masa lalu</label></div>
+                        <div class="quiz-option"><input type="radio" name="q5" id="q5b" value="B"><label for="q5b">B. Mengungkapkan keinginan akan perubahan situasi</label></div>
+                        <div class="quiz-option"><input type="radio" name="q5" id="q5c" value="C"><label for="q5c">C. Memberikan ucapan selamat</label></div>
+                        <div class="quiz-option"><input type="radio" name="q5" id="q5d" value="D"><label for="q5d">D. Mendoakan orang lain agar sukses</label></div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="quiz-question" data-correct="A">
+                    <span class="q-number">6</span>
+                    <span class="q-text">Perbedaan mendasar antara <em>hope</em> dan <em>wish</em> terletak pada…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q6" id="q6a" value="A"><label for="q6a">A. Tingkat realitas dan kemungkinan terjadinya</label></div>
+                        <div class="quiz-option"><input type="radio" name="q6" id="q6b" value="B"><label for="q6b">B. Jumlah kata dalam kalimat</label></div>
+                        <div class="quiz-option"><input type="radio" name="q6" id="q6c" value="C"><label for="q6c">C. Jenis kelamin pembicara</label></div>
+                        <div class="quiz-option"><input type="radio" name="q6" id="q6d" value="D"><label for="q6d">D. Waktu pengucapan saja</label></div>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="quiz-question" data-correct="C">
+                    <span class="q-number">7</span>
+                    <span class="q-text">Kalimat <em>"I wish you a happy birthday"</em> termasuk dalam penggunaan <em>wish</em> untuk…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q7" id="q7a" value="A"><label for="q7a">A. Menyatakan penyesalan</label></div>
+                        <div class="quiz-option"><input type="radio" name="q7" id="q7b" value="B"><label for="q7b">B. Mengungkapkan angan-angan tidak mungkin</label></div>
+                        <div class="quiz-option"><input type="radio" name="q7" id="q7c" value="C"><label for="q7c">C. Memberikan ucapan harapan baik (greeting)</label></div>
+                        <div class="quiz-option"><input type="radio" name="q7" id="q7d" value="D"><label for="q7d">D. Meminta pertolongan Tuhan</label></div>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">8</span>
+                    <span class="q-text">Pola kalimat <em>"I hope to see you soon"</em> menggunakan struktur…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q8" id="q8a" value="A"><label for="q8a">A. Hope + V-ing</label></div>
+                        <div class="quiz-option"><input type="radio" name="q8" id="q8b" value="B"><label for="q8b">B. Hope + to + Verb 1</label></div>
+                        <div class="quiz-option"><input type="radio" name="q8" id="q8c" value="C"><label for="q8c">C. Hope + Past Perfect</label></div>
+                        <div class="quiz-option"><input type="radio" name="q8" id="q8d" value="D"><label for="q8d">D. Hope + would + Verb 1</label></div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="quiz-question" data-correct="D">
+                    <span class="q-number">9</span>
+                    <span class="q-text">Perhatikan dialog berikut:<br><em>A: "I have a test tomorrow."<br>B: "_____"</em><br>Ungkapan yang paling tepat untuk melengkapi dialog tersebut adalah…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q9" id="q9a" value="A"><label for="q9a">A. I wish you were smart.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q9" id="q9b" value="B"><label for="q9b">B. I wish I had a test too.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q9" id="q9c" value="C"><label for="q9c">C. I wish you failed the test.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q9" id="q9d" value="D"><label for="q9d">D. I hope you pass the test.</label></div>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="quiz-question" data-correct="A">
+                    <span class="q-number">10</span>
+                    <span class="q-text">Kalimat <em>"I wish I could speak Arabic fluently"</em> bermakna…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q10" id="q10a" value="A"><label for="q10a">A. Pembicara saat ini tidak bisa berbicara bahasa Arab dengan lancar</label></div>
+                        <div class="quiz-option"><input type="radio" name="q10" id="q10b" value="B"><label for="q10b">B. Pembicara sudah lancar berbahasa Arab</label></div>
+                        <div class="quiz-option"><input type="radio" name="q10" id="q10c" value="C"><label for="q10c">C. Pembicara akan belajar bahasa Arab besok</label></div>
+                        <div class="quiz-option"><input type="radio" name="q10" id="q10d" value="D"><label for="q10d">D. Pembicara memberi saran belajar bahasa Arab</label></div>
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="quiz-question" data-correct="C">
+                    <span class="q-number">11</span>
+                    <span class="q-text">Manakah kalimat yang menggunakan <em>wish</em> untuk menyatakan penyesalan masa lalu?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q11" id="q11a" value="A"><label for="q11a">A. I wish I were taller.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q11" id="q11b" value="B"><label for="q11b">B. I wish it would stop snowing.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q11" id="q11c" value="C"><label for="q11c">C. I wish I had attended the meeting yesterday.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q11" id="q11d" value="D"><label for="q11d">D. I wish you a pleasant journey.</label></div>
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">12</span>
+                    <span class="q-text">Dalam kalimat <em>"She hopes that her father will come home soon"</em>, kata <em>hopes</em> menunjukkan…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q12" id="q12a" value="A"><label for="q12a">A. Penyesalan</label></div>
+                        <div class="quiz-option"><input type="radio" name="q12" id="q12b" value="B"><label for="q12b">B. Harapan yang masih mungkin terjadi</label></div>
+                        <div class="quiz-option"><input type="radio" name="q12" id="q12c" value="C"><label for="q12c">C. Angan-angan yang tidak realistis</label></div>
+                        <div class="quiz-option"><input type="radio" name="q12" id="q12d" value="D"><label for="q12d">D. Ucapan selamat</label></div>
+                    </div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="quiz-question" data-correct="D">
+                    <span class="q-number">13</span>
+                    <span class="q-text">Ungkapan <em>"I wish you success in your new job"</em> biasanya diucapkan ketika…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q13" id="q13a" value="A"><label for="q13a">A. Teman sedang sakit</label></div>
+                        <div class="quiz-option"><input type="radio" name="q13" id="q13b" value="B"><label for="q13b">B. Teman sedang sedih</label></div>
+                        <div class="quiz-option"><input type="radio" name="q13" id="q13c" value="C"><label for="q13c">C. Teman gagal dalam ujian</label></div>
+                        <div class="quiz-option"><input type="radio" name="q13" id="q13d" value="D"><label for="q13d">D. Teman memulai pekerjaan baru</label></div>
+                    </div>
+                </div>
+
+                <!-- Q14 -->
+                <div class="quiz-question" data-correct="A">
+                    <span class="q-number">14</span>
+                    <span class="q-text">Perhatikan kalimat: <em>"We hope _____ the concert next week."</em><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q14" id="q14a" value="A"><label for="q14a">A. to attend</label></div>
+                        <div class="quiz-option"><input type="radio" name="q14" id="q14b" value="B"><label for="q14b">B. attending</label></div>
+                        <div class="quiz-option"><input type="radio" name="q14" id="q14c" value="C"><label for="q14c">C. attended</label></div>
+                        <div class="quiz-option"><input type="radio" name="q14" id="q14d" value="D"><label for="q14d">D. had attended</label></div>
+                    </div>
+                </div>
+
+                <!-- Q15 -->
+                <div class="quiz-question" data-correct="C">
+                    <span class="q-number">15</span>
+                    <span class="q-text">Kalimat <em>"I wish I were a bird so I could fly"</em> termasuk dalam pola…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q15" id="q15a" value="A"><label for="q15a">A. Wish + Noun (greeting)</label></div>
+                        <div class="quiz-option"><input type="radio" name="q15" id="q15b" value="B"><label for="q15b">B. Wish + would + Verb 1</label></div>
+                        <div class="quiz-option"><input type="radio" name="q15" id="q15c" value="C"><label for="q15c">C. Wish + Simple Past (unreal present)</label></div>
+                        <div class="quiz-option"><input type="radio" name="q15" id="q15d" value="D"><label for="q15d">D. Wish + Past Perfect (regret)</label></div>
+                    </div>
+                </div>
+
+                <!-- Q16 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">16</span>
+                    <span class="q-text">Manakah kalimat yang menggunakan <em>hope</em> dengan benar?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q16" id="q16a" value="A"><label for="q16a">A. I hope I were a singer.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q16" id="q16b" value="B"><label for="q16b">B. I hope the weather is nice tomorrow.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q16" id="q16c" value="C"><label for="q16c">C. I hope I had more money now.</label></div>
+                        <div class="quiz-option"><input type="radio" name="q16" id="q16d" value="D"><label for="q16d">D. I hope I could fly like a bird.</label></div>
+                    </div>
+                </div>
+
+                <!-- Q17 -->
+                <div class="quiz-question" data-correct="D">
+                    <span class="q-number">17</span>
+                    <span class="q-text">Perhatikan kalimat: <em>"They wish they _____ harder for the exam last month."</em><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q17" id="q17a" value="A"><label for="q17a">A. study</label></div>
+                        <div class="quiz-option"><input type="radio" name="q17" id="q17b" value="B"><label for="q17b">B. studied</label></div>
+                        <div class="quiz-option"><input type="radio" name="q17" id="q17c" value="C"><label for="q17c">C. will study</label></div>
+                        <div class="quiz-option"><input type="radio" name="q17" id="q17d" value="D"><label for="q17d">D. had studied</label></div>
+                    </div>
+                </div>
+
+                <!-- Q18 -->
+                <div class="quiz-question" data-correct="A">
+                    <span class="q-number">18</span>
+                    <span class="q-text">Ungkapan <em>"I hope you feel better soon"</em> biasanya diucapkan kepada orang yang…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q18" id="q18a" value="A"><label for="q18a">A. Sedang sakit</label></div>
+                        <div class="quiz-option"><input type="radio" name="q18" id="q18b" value="B"><label for="q18b">B. Sedang berulang tahun</label></div>
+                        <div class="quiz-option"><input type="radio" name="q18" id="q18c" value="C"><label for="q18c">C. Sedang lulus ujian</label></div>
+                        <div class="quiz-option"><input type="radio" name="q18" id="q18d" value="D"><label for="q18d">D. Sedang pergi liburan</label></div>
+                    </div>
+                </div>
+
+                <!-- Q19 -->
+                <div class="quiz-question" data-correct="C">
+                    <span class="q-number">19</span>
+                    <span class="q-text">Manakah pernyataan yang BENAR tentang penggunaan <em>wish</em>?</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q19" id="q19a" value="A"><label for="q19a">A. Wish digunakan untuk harapan yang realistis</label></div>
+                        <div class="quiz-option"><input type="radio" name="q19" id="q19b" value="B"><label for="q19b">B. Wish selalu menggunakan tenses future</label></div>
+                        <div class="quiz-option"><input type="radio" name="q19" id="q19c" value="C"><label for="q19c">C. Wish dapat digunakan untuk menyatakan penyesalan, angan-angan, dan ucapan selamat</label></div>
+                        <div class="quiz-option"><input type="radio" name="q19" id="q19d" value="D"><label for="q19d">D. Wish hanya digunakan dalam konteks formal</label></div>
+                    </div>
+                </div>
+
+                <!-- Q20 -->
+                <div class="quiz-question" data-correct="B">
+                    <span class="q-number">20</span>
+                    <span class="q-text">Perhatikan kalimat: <em>"I wish my brother _____ stop being lazy."</em><br>Kata yang tepat untuk melengkapi kalimat tersebut adalah…</span>
+                    <div class="quiz-options">
+                        <div class="quiz-option"><input type="radio" name="q20" id="q20a" value="A"><label for="q20a">A. will</label></div>
+                        <div class="quiz-option"><input type="radio" name="q20" id="q20b" value="B"><label for="q20b">B. would</label></div>
+                        <div class="quiz-option"><input type="radio" name="q20" id="q20c" value="C"><label for="q20c">C. can</label></div>
+                        <div class="quiz-option"><input type="radio" name="q20" id="q20d" value="D"><label for="q20d">D. could</label></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn btn-submit" onclick="submitQuiz()">✉️ LIHAT HASIL</button>
+                <button class="action-btn btn-reset" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-panel" id="resultPanel">
+                <h2>🏆 Hasil Uji Kompetensi</h2>
+                <div class="result-score" id="finalScore">—</div>
+                <div style="opacity:0.85;">dari 100 poin</div>
+                <div class="result-message" id="resultMessage"></div>
+                <div style="margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px;">
+                    <div style="background:rgba(255,255,255,0.15); padding:12px; border-radius:8px;">
+                        <div style="font-size:0.85em; opacity:0.85;">Benar</div>
+                        <div style="font-size:1.3em; font-weight:bold;" id="correctCount">0</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.15); padding:12px; border-radius:8px;">
+                        <div style="font-size:0.85em; opacity:0.85;">Salah</div>
+                        <div style="font-size:1.3em; font-weight:bold;" id="wrongCount">0</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.15); padding:12px; border-radius:8px;">
+                        <div style="font-size:0.85em; opacity:0.85;">Nama</div>
+                        <div style="font-size:1em; font-weight:bold;" id="resultNama">—</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-footer">
+            <a href="1.html" class="nav-btn">
+                <span class="label">← Kembali</span>
+                <span class="title">Bab 1: Hope, Wish, and Pray</span>
+            </a>
+            <a href="uji-formatif-1.html" class="nav-btn next">
+                <span class="label">Lanjut →</span>
+                <span class="title">Uji Formatif Bab 1</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="author-name">Dra. BETTI ERLIZA</div>
+        <div class="author-role">Guru Bahasa Inggris · MTsN 6 Agam</div>
+        <div>© 2026 · English Worksheet Grade 9</div>
+        <div style="margin-top: 10px;">
+            <a href="mailto:bettierliza68@gmail.com">📧 bettierliza68@gmail.com</a>
+        </div>
+        <div class="copyright">
+            Hak Cipta Dilindungi Undang-Undang
+        </div>
+    </footer>
+
+    <script>
+        function submitQuiz() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+
+            if (!nama || !nis) {
+                alert('⚠️ Harap isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            let correct = 0;
+            let wrong = 0;
+            const questions = document.querySelectorAll('.quiz-question');
+            
+            questions.forEach(q => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selected = q.querySelector('input[type="radio"]:checked');
+                const options = q.querySelectorAll('.quiz-option');
+                
+                options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+                if (selected) {
+                    if (selected.value === correctAnswer) {
+                        correct++;
+                        selected.parentElement.classList.add('correct');
+                    } else {
+                        wrong++;
+                        selected.parentElement.classList.add('wrong');
+                        options.forEach(opt => {
+                            if (opt.querySelector('input').value === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                    }
+                } else {
+                    wrong++;
+                    options.forEach(opt => {
+                        if (opt.querySelector('input').value === correctAnswer) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+            });
+
+            const score = correct * 5;
+            let message = '';
+            if (score >= 90) message = '🌟 LUAR BIASA! Pemahaman Anda sangat baik!';
+            else if (score >= 75) message = '👍 BAGUS! Terus tingkatkan pemahaman Anda!';
+            else if (score >= 60) message = '💪 CUKUP BAIK! Pelajari kembali materi yang belum dikuasai.';
+            else message = '📚 PERLU BELAJAR LAGI. Jangan menyerah, ulangi materi dan coba lagi!';
+
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('resultNama').textContent = nama;
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultPanel').classList.add('show');
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            if (!confirm('🔄 Yakin ingin mengulang uji kompetensi?')) return;
+            
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct', 'wrong'));
+            document.getElementById('resultPanel').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
